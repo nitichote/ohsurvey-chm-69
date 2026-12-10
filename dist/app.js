@@ -123,7 +123,7 @@ function overviewNumbers(m){
 }
 function cavityHistory(){
   const history=AGE_OVERVIEW.cavity_history;
-  return `<section class="bench-card cavity-history-heading"><h2>${esc(history.title)}</h2><p>${esc(history.note)}</p></section>
+  return `<div class="cavity-history"><section class="bench-card cavity-history-heading"><h2>${esc(history.title)}</h2><p>${esc(history.note)}</p></section>
     <div class="cavity-history-grid">${history.groups.map(g=>{
       const current=ageOverviewData(g.age).primary.find(m=>m.id==='cavity');
       const values=[...g.references,current.value];
@@ -131,23 +131,23 @@ function cavityHistory(){
         <div class="cavity-history-values">${history.levels.map((l,i)=>`<div><span>${esc(l.name)}</span><b>${overviewPercent(values[i])}</b></div>`).join('')}</div>
         <p>ชัยภูมิ ปี 2569: ${overviewNumbers(current)} • ${esc(current.formula)}</p>
         <p class="bench-note">${esc(g.source)}</p></section>`;
-    }).join('')}</div>`;
+    }).join('')}</div></div>`;
 }
 function benchmarkOverview(){
   return `<div class="bench-dashboard age-overview">${benchmarkAgeSwitch()}
-    <section class="bench-card age-overview-heading"><div><div class="bench-kicker">ชัยภูมิ ปี ${AGE_OVERVIEW.year}</div><h2>${AGE_OVERVIEW.title}</h2><p>ตัวชี้วัดสุขภาพช่องปากด้านบน · สภาวะและพฤติกรรมเสี่ยงด้านล่าง</p></div></section>
-    <div class="age-overview-grid">${AGE_OVERVIEW.groups.map(group=>{
+    <section class="bench-card age-overview-heading"><div><div class="bench-kicker">ชัยภูมิ · ปี ${AGE_OVERVIEW.year}</div><h2>${AGE_OVERVIEW.title}</h2></div></section>
+    <div class="age-overview-workspace"><div class="age-overview-grid">${AGE_OVERVIEW.groups.map(group=>{
       const g=ageOverviewData(group.age);
       return `<section class="bench-card age-overview-card" data-overview-age="${g.age}">
         <header class="age-overview-card-head"><img src="assets/clay/${g.icon}.svg" alt="" width="48" height="48"><div><h2>${esc(g.title)}</h2><p>${esc(g.subtitle)}</p></div><span>สำรวจ ${fmt(g.count)} คน</span></header>
-        <div class="age-overview-kpis">${g.primary.map(m=>`<div class="age-overview-kpi"><h3>${esc(m.label)}</h3><strong>${overviewPercent(m.value)}</strong><span>${overviewNumbers(m)}</span><small>${esc(m.formula)}</small></div>`).join('')}</div>
+        <div class="age-overview-kpis">${g.primary.map(m=>`<div class="age-overview-kpi"><h3><img class="metric-icon" src="assets/clay/${clayKind(m.label)}.svg" alt="">${esc(m.label)}</h3><strong>${overviewPercent(m.value)}</strong><span>${overviewNumbers(m)}</span><small>${esc(m.formula)}</small></div>`).join('')}</div>
         ${g.combined?`<div class="age-overview-joint"><span>${esc(g.combined.label)}</span><b>${overviewPercent(g.combined.value)}</b><small>${overviewNumbers(g.combined)}</small></div>`:''}
         <div class="age-overview-risks"><h3>${esc(g.risk_title)}</h3>${g.risks.map(m=>`<div class="age-overview-risk${m.id==='white'?' white-spot-risk':''}"><div><span>${esc(m.label)}</span><b>${overviewPercent(m.value)}</b></div><div class="age-overview-track" role="img" aria-label="${esc(m.label)} ${overviewPercent(m.value)} • จำนวนที่พบ ${fmt(m.found)} คน จาก ${fmt(m.n)} คน"><i style="width:${m.value??0}%"></i></div><small>พบ ${fmt(m.found)} คน • ตัวหาร n=${fmt(m.n)}</small></div>`).join('')}</div>
         <div class="age-overview-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
         <button class="secondary age-overview-detail" type="button" data-overview-detail="${g.age}">ดูผลเปรียบเทียบ${esc(g.title)}</button>
       </section>`;
     }).join('')}</div>
-    ${cavityHistory()}
+    ${cavityHistory()}</div>
     <section class="bench-card age-overview-notes"><h3>นิยามและการอ่านข้อมูล</h3><p>Caries Free = ผุ ถอน อุด รวมเป็น 0 • Cavity Free ใช้เกณฑ์เดิมของระบบ คือ ผุ + ถอน = 0 (อนุญาตให้มีฟันอุด) • คู่สบฟันหลัง ≥4 คู่รวมคู่สบฟันเทียม</p><p>${AGE_OVERVIEW.note}</p></section>
   </div>`;
 }

@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f1f2f6">
+  <meta name="theme-color" content="#f6f6fa">
   <title>Oral Survey | สำรวจสุขภาพช่องปาก</title>
   <link rel="stylesheet" href="styles.css?v=benchmark29">
-  <link rel="stylesheet" href="theme.css?v=1">
-  <script src="theme.js?v=1"></script>
+  <link rel="stylesheet" href="theme.css?v=navy1">
+  <script src="theme.js?v=navy1"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
       <div class="team-profile"><img class="team-avatar" src="assets/clay/team-avatar.svg" alt="ทีมทันตบุคลากรยิ้มโบกมือ"><strong>Oral Health Team 💜</strong><span>Chaiyaphum Dental Care ✨</span></div>
-      <div class="brand">Oral Survey</div>
+      <div class="brand"><img class="brand-mark" src="assets/clay/tooth.svg" alt="">Oral Survey</div>
       <div class="brand-sub">ระบบสำรวจสุขภาพช่องปาก</div>
       <div class="nav-label">เมนูหลัก</div>
       <nav id="nav">
@@ -42,12 +42,13 @@
           <h1 id="pageTitle">แดชบอร์ดวิเคราะห์ข้อมูล</h1>
         </div>
         <div class="header-actions">
-          <label class="theme-control" for="surveyTheme">ธีม
+          <div class="theme-control">
+            <label for="surveyTheme">ธีม</label>
             <select id="surveyTheme">
-              <option value="clear">อ่านง่าย</option>
+              <option value="clear">กรมท่า</option>
               <option value="pastel">พาสเทลเดิม</option>
             </select>
-          </label>
+          </div>
           <span class="data-badge">● ข้อมูลแบบไม่ระบุตัวบุคคล</span>
           <button class="primary" id="printBtn">พิมพ์ / บันทึก PDF</button>
         </div>
@@ -68,6 +69,6 @@
   <div class="zoom-control"><label for="zoom">ขนาดหน้าจอ</label><select id="zoom"></select></div>
   <script src="age-overview.js?v=1"></script>
   <script src="benchmarks.js?v=3"></script>
-  <script src="app.js?v=theme1"></script>
+  <script src="app.js?v=navy1"></script>
 </body>
 </html>

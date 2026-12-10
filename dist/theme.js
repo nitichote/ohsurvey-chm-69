@@ -1,9 +1,10 @@
 (() => {
   const storageKey = 'oralSurveyTheme';
   const root = document.documentElement;
-  const themes = {
-    clear: { zoom: '90', color: '#f1f2f6' },
-    pastel: { zoom: '60', color: '#c9b4df' },
+  const defaultZoom = '60';
+  const themeColors = {
+    clear: '#f6f6fa',
+    pastel: '#c9b4df',
   };
   let selected = 'clear';
 
@@ -15,7 +16,7 @@
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = themes[theme].color;
+    document.querySelector('meta[name="theme-color"]').content = themeColors[theme];
   }
 
   applyTheme(selected);
@@ -23,7 +24,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     const picker = document.getElementById('surveyTheme');
     const zoom = document.getElementById('zoom');
-    let zoomWasSet = false;
 
     function applyZoom() {
       root.style.fontSize = `${16 * Number(zoom.value) / 100}px`;
@@ -33,21 +33,14 @@
       zoom.add(new Option(`${percent}%`, String(percent)));
     }
     picker.value = selected;
-    zoom.value = themes[selected].zoom;
+    zoom.value = defaultZoom;
     applyZoom();
 
-    zoom.addEventListener('change', () => {
-      zoomWasSet = true;
-      applyZoom();
-    });
+    zoom.addEventListener('change', applyZoom);
 
     picker.addEventListener('change', () => {
       selected = picker.value === 'pastel' ? 'pastel' : 'clear';
       applyTheme(selected);
-      if (!zoomWasSet) {
-        zoom.value = themes[selected].zoom;
-        applyZoom();
-      }
       try {
         localStorage.setItem(storageKey, selected);
       } catch {
