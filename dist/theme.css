@@ -167,6 +167,45 @@ html[data-theme="clear"] {
 [data-theme="clear"] .bench-table :is(th, td):nth-child(2) { background: var(--violet-wash); }
 [data-theme="clear"] .track { background: #e6e8f0; }
 
+@media screen {
+  [data-theme="clear"] main:has(.age-overview) .topbar {
+    --banner-height: 12rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .9rem;
+    padding-inline-end: 0;
+  }
+
+  [data-theme="clear"] main:has(.age-overview) .header-title {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--banner-height);
+    padding: 1.5rem 2.1rem;
+    border-radius: .95rem;
+    background: #24204b;
+  }
+
+  [data-theme="clear"] main:has(.age-overview) .header-title::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: min(62rem, 100%);
+    background: url("assets/oral-survey-banner.webp") right 43% / cover no-repeat;
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+    pointer-events: none;
+  }
+
+  [data-theme="clear"] main:has(.age-overview) .header-title .eyebrow { color: #dfddf3; }
+  [data-theme="clear"] main:has(.age-overview) .header-title h1 { color: #fff; }
+  [data-theme="clear"] main:has(.age-overview) .header-actions { justify-content: flex-end; padding-inline-end: 3.4rem; }
+  [data-theme="clear"] main:has(.age-overview) .welcome-bar { inset-block-start: 15.25rem; }
+}
+
 [data-theme="clear"] .age-overview-kpis { grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); }
 [data-theme="clear"] .age-overview-kpi h3 { overflow-wrap: anywhere; }
 [data-theme="clear"] .cavity-history { min-width: 0; }
@@ -194,6 +233,9 @@ html[data-theme="clear"] {
   [data-theme="clear"] .welcome-bar { inset: 1rem 1rem auto auto; }
   [data-theme="clear"] .header-actions { width: 100%; justify-content: space-between; }
   [data-theme="clear"] .sidebar { padding: 1.2rem 1rem; }
+  [data-theme="clear"] main:has(.age-overview) .header-title { padding-inline: 1.3rem; }
+  [data-theme="clear"] main:has(.age-overview) .header-title::before { opacity: .65; }
+  [data-theme="clear"] main:has(.age-overview) .welcome-bar { inset-block-start: 13.9rem; }
 }
 
 @media print {
