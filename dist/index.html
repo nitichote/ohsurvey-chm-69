@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#c9b4df">
+  <title>Oral Survey | สำรวจสุขภาพช่องปาก</title>
+  <link rel="stylesheet" href="styles.css?v=benchmark29">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="team-profile"><img class="team-avatar" src="assets/clay/team-avatar.svg" alt="ทีมทันตบุคลากรยิ้มโบกมือ"><strong>Oral Health Team 💜</strong><span>Chaiyaphum Dental Care ✨</span></div>
+      <div class="brand">Oral Survey</div>
+      <div class="brand-sub">ระบบสำรวจสุขภาพช่องปาก</div>
+      <div class="nav-label">เมนูหลัก</div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="benchmark"><img src="assets/clay/dmft.svg" alt=""> แดชบอร์ดวิเคราะห์ข้อมูล</button>
+        <button class="nav-item" data-view="overview"><img src="assets/clay/home.svg" alt=""> ภาพรวมระดับพื้นที่</button>
+        <button class="nav-item" data-view="policy"><img src="assets/clay/star.svg" alt=""> สรุปผลเชิงนโยบาย</button>
+        <button class="nav-item" data-view="coverage"><img src="assets/clay/clipboard.svg" alt=""> การมีข้อมูลแต่ละอำเภอ</button>
+        <section class="age-nav-group" aria-label="กลุ่มอายุ"><div class="age-nav-heading">กลุ่มอายุ</div>
+        <button class="nav-item" data-view="age3"><img src="assets/clay/brush.svg" alt=""> เด็กปฐมวัย 3 ปี</button>
+        <button class="nav-item" data-view="age12"><img src="assets/clay/students.svg" alt=""> เด็ก 12 ปี</button>
+        <button class="nav-item" data-view="age60"><img src="assets/clay/heart.svg" alt=""> ผู้สูงอายุ 60–74 ปี</button>
+        </section>
+        <button class="nav-item" data-view="data"><img src="assets/clay/folder.svg" alt=""> ศูนย์จัดการข้อมูลและส่งออก</button>
+      </nav>
+      <div class="sidebar-foot"><div class="smile-note"><img src="assets/clay/plant.svg" alt="">ยิ้มสดใส สุขภาพฟันแข็งแรง 🌱✨</div>
+        <div>● ข้อมูลสรุปจากฐานข้อมูลล่าสุด</div>
+        <small id="updatedAt">กำลังอ่านข้อมูล…</small>
+      </div>
+    </aside>
+
+    <main>
+      <div class="welcome-bar"><div><h2>สวัสดีทีมทันตสาธารณสุข! ☁️</h2><p>ร่วมสร้างรอยยิ้มสดใสให้ประชาชนทุกช่วงวัย ✨</p></div><div class="team-tools"><details class="notice"><summary aria-label="สถานะการแจ้งเตือน"><img src="assets/clay/bell.svg" alt=""></summary><div class="notice-panel"><strong>การแจ้งเตือน</strong><p>ไม่มีการแจ้งเตือนใหม่</p></div></details><img class="mini-avatar" src="assets/clay/team-avatar.svg" alt="Oral Health Team"></div></div>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ORAL HEALTH / SURVEY DASHBOARD</div>
+          <h1 id="pageTitle">แดชบอร์ดวิเคราะห์ข้อมูล</h1>
+        </div>
+        <div class="header-actions">
+          <span class="data-badge">● ข้อมูลแบบไม่ระบุตัวบุคคล</span>
+          <button class="primary" id="printBtn">พิมพ์ / บันทึก PDF</button>
+        </div>
+      </header>
+
+      <section class="filters benchmark-hidden" aria-label="ตัวกรองข้อมูล">
+        <label>กลุ่มอายุ<select id="ageFilter"><option value="all">ทั้งหมด</option><option value="3">เด็กปฐมวัย 3 ปี</option><option value="12">เด็ก 12 ปี</option><option value="60-74">ผู้สูงอายุ 60–74 ปี</option></select></label>
+        <label>อำเภอ<select id="districtFilter"></select></label>
+        <label>หน่วยสำรวจ<select id="unitFilter"></select></label>
+        <button class="filter-reset" id="resetFilters" type="button" title="ล้างตัวกรองทั้งหมด">↻ ล้างค่า</button>
+        <label class="wide">ค้นหาข้อมูล<input id="searchFilter" type="search" placeholder="⌕ ค้นหาอำเภอ / หน่วยสำรวจ…"></label>
+      </section>
+
+      <div id="content" aria-live="polite"></div>
+      <footer>รายงานนี้ใช้ข้อมูลสรุปแบบไม่ระบุตัวบุคคล • ค่าว่างไม่นับเป็นศูนย์ในการคำนวณตัวชี้วัด</footer>
+    </main>
+  </div>
+  <div class="zoom-control"><label for="zoom">ขนาดหน้าจอ</label><select id="zoom"></select></div>
+  <script src="age-overview.js?v=1"></script>
+  <script src="benchmarks.js?v=3"></script>
+  <script src="app.js?v=benchmark29"></script>
+</body>
+</html>
