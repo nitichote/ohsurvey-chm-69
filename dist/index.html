@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#c9b4df">
+  <meta name="theme-color" content="#f1f2f6">
   <title>Oral Survey | สำรวจสุขภาพช่องปาก</title>
   <link rel="stylesheet" href="styles.css?v=benchmark29">
+  <link rel="stylesheet" href="theme.css?v=1">
+  <script src="theme.js?v=1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -40,6 +42,12 @@
           <h1 id="pageTitle">แดชบอร์ดวิเคราะห์ข้อมูล</h1>
         </div>
         <div class="header-actions">
+          <label class="theme-control" for="surveyTheme">ธีม
+            <select id="surveyTheme">
+              <option value="clear">อ่านง่าย</option>
+              <option value="pastel">พาสเทลเดิม</option>
+            </select>
+          </label>
           <span class="data-badge">● ข้อมูลแบบไม่ระบุตัวบุคคล</span>
           <button class="primary" id="printBtn">พิมพ์ / บันทึก PDF</button>
         </div>
@@ -60,6 +68,6 @@
   <div class="zoom-control"><label for="zoom">ขนาดหน้าจอ</label><select id="zoom"></select></div>
   <script src="age-overview.js?v=1"></script>
   <script src="benchmarks.js?v=3"></script>
-  <script src="app.js?v=benchmark29"></script>
+  <script src="app.js?v=theme1"></script>
 </body>
 </html>
